@@ -1,37 +1,61 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [published]
 
 permissions:
   contents: write
 
+env:
+  SLUG: custom-installments-for-woocommerce
+  MAIN: custom-installments-for-woocommerce.php
+
 jobs:
-  release:
+  zip:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
 
-      - name: Check plugin version matches tag
+      - name: Check that the code version matches the tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          HEADER=$(grep -m1 -oP '^\s*\*\s*Version:\s*\K[0-9.]+' custom-installments-for-woocommerce.php)
-          if [ "$TAG" != "$HEADER" ]; then
-            echo "Tag $TAG does not match plugin header version $HEADER" >&2
-            exit 1
+          WANTED="${TAG#v}"
+          HEADER="$(sed -n 's/^[ *]*Version: *//p' "$MAIN" | head -1 | tr -d '\r \t')"
+          CONST="$(sed -n "s/^\$plugin_version = '\([^']*\)';.*/\1/p" "$MAIN" | head -1)"
+          STABLE="$(sed -n 's/^Stable tag: *//p' readme.txt | head -1 | tr -d '\r ')"
+          echo "tag=$WANTED header=$HEADER constant=$CONST stable=$STABLE"
+          for v in "$HEADER" "$CONST" "$STABLE"; do
+            [ "$v" = "$WANTED" ] || { echo "Tag version ($WANTED) does not match code version ($v)." >&2; exit 1; }
+          done
+
+      - name: Build the zip
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          EXCLUDE=(.github tools docs tests node_modules CLAUDE.md AGENTS.md GEMINI.md README.md CHANGELOG.md .gitignore .gitattributes)
+          PATHSPEC=(.)
+          for p in "${EXCLUDE[@]}"; do PATHSPEC+=(":(exclude)$p"); done
+          mkdir -p out
+          git archive --format=zip --prefix="$SLUG/" -o "out/$SLUG-${TAG#v}.zip" HEAD -- "${PATHSPEC[@]}"
+          cp "out/$SLUG-${TAG#v}.zip" "out/$SLUG.zip"
+
+      - name: Check the zip contents
+        run: |
+          unzip -Z1 "out/$SLUG.zip" > lista.txt
+          if grep -v "^$SLUG/" lista.txt | grep -q .; then
+            echo "The zip has files outside $SLUG/" >&2; exit 1
           fi
+          if grep -E "^$SLUG/(\.github/|tools/|docs/|CLAUDE\.md|AGENTS\.md|GEMINI\.md|README\.md|CHANGELOG\.md)" lista.txt; then
+            echo "The zip has development files" >&2; exit 1
+          fi
+          grep -qx "$SLUG/$MAIN" lista.txt
 
-      - name: Build zip
-        run: git archive --format=zip --prefix=custom-installments-for-woocommerce/ -o custom-installments-for-woocommerce.zip HEAD
-
-      - name: Publish release
+      - name: Attach the zips to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" custom-installments-for-woocommerce.zip --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" custom-installments-for-woocommerce.zip --title "$GITHUB_REF_NAME" --generate-notes
-          fi
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" out/*.zip --clobber

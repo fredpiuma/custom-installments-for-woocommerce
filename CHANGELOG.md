@@ -12,6 +12,13 @@ Versions before 3.2.5 — except 2.9.2 — were never tagged in Git, so they car
 
 ## [Unreleased]
 
+## [6.0.1] - 2026-12-07
+
+### Changed
+
+- Release zip is now built by a workflow triggered when a release is published: it checks that the plugin version matches the tag, leaves development files out of the zip and attaches both `custom-installments-for-woocommerce.zip` and `custom-installments-for-woocommerce-X.Y.Z.zip`
+- README installation section now covers the dashboard upload and WP-CLI
+
 ## [6.0.0] - 2026-10-03
 
 First release of the open source fork, licensed under GPL-2.0-or-later.
@@ -962,7 +969,8 @@ First release of the open source fork, licensed under GPL-2.0-or-later.
 
 - Initial release
 
-[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.0...HEAD
+[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.1...HEAD
+[6.0.1]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.1
 [6.0.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.0
 [5.5.8]: https://github.com/meumouse/woo-custom-installments/compare/v5.5.7...v5.5.8
 [5.5.7]: https://github.com/meumouse/woo-custom-installments/compare/v5.5.6...v5.5.7

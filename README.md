@@ -51,9 +51,25 @@ Software livre sob a licença **GPL-2.0-or-later**, com todos os recursos libera
 
 ## Instalação
 
-1. Baixe `custom-installments-for-woocommerce.zip` na [última release](https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/latest).
-2. No painel do WordPress, acesse **Plugins → Adicionar novo → Enviar plugin** e envie o arquivo.
-3. Ative o plugin e configure em **WooCommerce → Custom Installments**.
+**[Baixar o plugin (zip da última versão)](https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/latest/download/custom-installments-for-woocommerce.zip)**
+
+Esse zip tem só os arquivos do plugin. Não use o "Source code (zip)" do GitHub para instalar: ele traz arquivos de desenvolvimento e a pasta fica com o nome errado.
+
+### Pelo painel do WordPress
+
+1. Baixe o zip pelo link acima.
+2. Em **Plugins → Adicionar novo → Enviar plugin**, escolha o arquivo e clique em **Instalar agora**.
+3. Ative o **Custom Installments for WooCommerce** e configure em **WooCommerce → Custom Installments**.
+
+### Pelo WP-CLI
+
+```bash
+wp plugin install https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/latest/download/custom-installments-for-woocommerce.zip --force --activate
+```
+
+O mesmo comando instala e atualiza: o `--force` substitui a versão instalada pela última.
+
+### Atualizações
 
 As atualizações seguintes aparecem no painel do WordPress como as de qualquer outro plugin. Na aba **Sobre** é possível ativar as atualizações automáticas, e na lista de plugins há o link **Verificar atualizações**.
 
@@ -82,9 +98,7 @@ O carregamento automático das classes depende do classmap otimizado (`vendor/co
 
 ### Publicando uma versão
 
-1. Atualize a versão no cabeçalho e em `$plugin_version` de `custom-installments-for-woocommerce.php`, em `readme.txt` e no `CHANGELOG.md`.
-2. Crie e envie a tag: `git tag v6.0.1 && git push origin v6.0.1`.
-3. O workflow **Release** gera `custom-installments-for-woocommerce.zip` e publica a release. A partir daí, as lojas recebem a atualização.
+Toda melhoria ou correção vira uma versão nova. O passo a passo (versão em todos os arquivos, `CHANGELOG.md`, `gh release create` e conferência do zip) está na seção **Versões e releases** do [AGENTS.md](AGENTS.md). O workflow **Release** gera e anexa os zips ao publicar o release, e a partir daí as lojas recebem a atualização.
 
 ## Licença e créditos
 

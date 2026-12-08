@@ -4,7 +4,7 @@ Tags: woocommerce, parcelamento, installments, pix, discounts
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.0.0
+Stable tag: 6.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ Código-fonte, documentação e issues: https://github.com/fredpiuma/custom-inst
 Se o plugin Parcelas Customizadas para WooCommerce estiver ativo, desative-o antes. As configurações dele são aproveitadas.
 
 == Changelog ==
+
+= 6.0.1 - 2026-12-07 =
+* Instruções de instalação no README e zip de instalação gerado automaticamente em cada release.
 
 = 6.0.0 - 2026-10-03 =
 * Primeira versão do fork open source (GPL-2.0-or-later).

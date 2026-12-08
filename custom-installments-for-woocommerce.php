@@ -7,7 +7,7 @@
  * Requires Plugins: 			woocommerce
  * Author: 						Frederico de Castro
  * Author URI: 					https://www.fredericodecastro.com.br/links
- * Version: 					6.0.0
+ * Version: 					6.0.1
  * Requires at least: 			6.0
  * WC requires at least: 		9.0
  * WC tested up to: 			11.0
@@ -59,7 +59,7 @@ if ( file_exists( $autoload ) ) {
 	require_once $autoload;
 }
 
-$plugin_version = '6.0.0';
+$plugin_version = '6.0.1';
 
 // Initialize the plugin.
 new Init( __FILE__, $plugin_version );
