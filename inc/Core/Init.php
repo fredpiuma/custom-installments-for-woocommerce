@@ -278,7 +278,7 @@ class Init {
 	 */
 	public function php_version_notice() {
 		$class   = 'notice notice-error is-dismissible';
-		$message = __( '<strong>Custom Installments for WooCommerce</strong> requer a versão do PHP 7.4 ou maior. Contate o suporte da sua hospedagem para realizar a atualização.', 'custom-installments-for-woocommerce' );
+		$message = __( '<strong>Parcelamento Personalizado para WooCommerce</strong> requer a versão do PHP 7.4 ou maior. Contate o suporte da sua hospedagem para realizar a atualização.', 'custom-installments-for-woocommerce' );
 
 		printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), $message );
 	}
@@ -293,7 +293,7 @@ class Init {
 	 */
 	public function woo_version_notice() {
 		$class   = 'notice notice-error is-dismissible';
-		$message = __( '<strong>Custom Installments for WooCommerce</strong> requer a versão do WooCommerce 6.0 ou maior. Faça a atualização do plugin WooCommerce.', 'custom-installments-for-woocommerce' );
+		$message = __( '<strong>Parcelamento Personalizado para WooCommerce</strong> requer a versão do WooCommerce 6.0 ou maior. Faça a atualização do plugin WooCommerce.', 'custom-installments-for-woocommerce' );
 
 		printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), $message );
 	}
@@ -309,7 +309,7 @@ class Init {
 	public function require_woocommerce_notice() {
 		if ( current_user_can( 'install_plugins' ) ) {
 			$class   = 'notice notice-error is-dismissible';
-			$message = __( '<strong>Custom Installments for WooCommerce</strong> requer que <strong>WooCommerce</strong> esteja instalado e ativado.', 'custom-installments-for-woocommerce' );
+			$message = __( '<strong>Parcelamento Personalizado para WooCommerce</strong> requer que <strong>WooCommerce</strong> esteja instalado e ativado.', 'custom-installments-for-woocommerce' );
 
 			printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), $message );
 		}

@@ -234,7 +234,7 @@ class Updater {
         $release = self::get_latest_release();
 
         return (object) array(
-            'name' => 'Custom Installments for WooCommerce',
+            'name' => 'Parcelamento Personalizado para WooCommerce',
             'slug' => $this->plugin_slug,
             'version' => $release ? $release['version'] : $this->version,
             'author' => '<a href="https://www.fredericodecastro.com.br/links">Frederico de Castro</a>',
@@ -361,7 +361,7 @@ class Updater {
             return new WP_REST_Response( array(
                 'success' => false,
                 'has_update' => false,
-                'message' => esc_html__( 'Não foi possível verificar atualizações para o plugin Custom Installments for WooCommerce.', 'custom-installments-for-woocommerce' ),
+                'message' => esc_html__( 'Não foi possível verificar atualizações para o plugin Parcelamento Personalizado para WooCommerce.', 'custom-installments-for-woocommerce' ),
             ), 200 );
         }
 
@@ -451,7 +451,7 @@ class Updater {
         }
 
         $message = sprintf(
-            __( 'Uma nova versão do plugin <strong>Custom Installments for WooCommerce</strong> (%s) está disponível. <a href="%s">Atualize agora</a>.', 'custom-installments-for-woocommerce' ),
+            __( 'Uma nova versão do plugin <strong>Parcelamento Personalizado para WooCommerce</strong> (%s) está disponível. <a href="%s">Atualize agora</a>.', 'custom-installments-for-woocommerce' ),
             esc_html( $update->new_version ),
             esc_url( $this->get_update_url() )
         );

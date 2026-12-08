@@ -2,7 +2,7 @@
   <a href="https://www.fredericodecastro.com.br/links"><img src="assets/admin/img/logo.webp" alt="Frederico de Castro" width="360"></a>
 </p>
 
-# Custom Installments for WooCommerce
+# Parcelamento Personalizado para WooCommerce
 
 Plugin WordPress que exibe parcelamento, descontos e juros por forma de pagamento em lojas WooCommerce: melhor parcela, tabela de parcelas, preço no Pix e no boleto, bandeiras de cartão, desconto por quantidade e muito mais.
 
@@ -59,7 +59,7 @@ Esse zip tem só os arquivos do plugin. Não use o "Source code (zip)" do GitHub
 
 1. Baixe o zip pelo link acima.
 2. Em **Plugins → Adicionar novo → Enviar plugin**, escolha o arquivo e clique em **Instalar agora**.
-3. Ative o **Custom Installments for WooCommerce** e configure em **WooCommerce → Custom Installments**.
+3. Ative o **Parcelamento Personalizado para WooCommerce** e configure em **WooCommerce → Parcelamento Personalizado**.
 
 ### Pelo WP-CLI
 
@@ -78,7 +78,7 @@ As atualizações seguintes aparecem no painel do WordPress como as de qualquer 
 Options, metadados de produtos, hooks e shortcodes mantêm os mesmos nomes, por isso as configurações existentes são aproveitadas:
 
 1. Desative o plugin *Parcelas Customizadas para WooCommerce*.
-2. Instale e ative o *Custom Installments for WooCommerce*.
+2. Instale e ative o *Parcelamento Personalizado para WooCommerce*.
 
 Os dois plugins não rodam ao mesmo tempo. Enquanto o original estiver ativo, este exibe um aviso e não é carregado.
 

@@ -64,8 +64,8 @@ class Admin_Options {
 	public function add_woo_submenu() {
 		add_submenu_page(
 			'woocommerce', // parent page slug
-			esc_html__( 'Custom Installments for WooCommerce', 'custom-installments-for-woocommerce'), // page title
-			esc_html__( 'Custom Installments', 'custom-installments-for-woocommerce'), // submenu title
+			esc_html__( 'Parcelamento Personalizado para WooCommerce', 'custom-installments-for-woocommerce'), // page title
+			esc_html__( 'Parcelamento Personalizado', 'custom-installments-for-woocommerce'), // submenu title
 			'manage_woocommerce', // user capabilities
 			'custom-installments-for-woocommerce', // page slug
 			array( $this, 'render_settings_page' ) // public function for print content page

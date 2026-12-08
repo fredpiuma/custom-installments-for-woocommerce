@@ -12,6 +12,13 @@ Versions before 3.2.5 — except 2.9.2 — were never tagged in Git, so they car
 
 ## [Unreleased]
 
+## [6.0.2] - 2026-12-08
+
+### Changed
+
+- Plugin name translated to Portuguese, *Parcelamento Personalizado para WooCommerce*, in the admin menu and settings page, notices, updater messages, Elementor widget group, plugin header and README; the slug, text domain and repository are unchanged
+- English and Spanish translation catalogs (`.mo` and `.l10n.php`) updated to match the new source strings
+
 ## [6.0.1] - 2026-12-07
 
 ### Changed
@@ -969,7 +976,8 @@ First release of the open source fork, licensed under GPL-2.0-or-later.
 
 - Initial release
 
-[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.1...HEAD
+[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.2...HEAD
+[6.0.2]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.1...v6.0.2
 [6.0.1]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.1
 [6.0.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.0
 [5.5.8]: https://github.com/meumouse/woo-custom-installments/compare/v5.5.7...v5.5.8

@@ -10,7 +10,7 @@ defined('ABSPATH') || exit; ?>
 		<tr>
 			<th>
 				<?php esc_html_e( 'Ativar atualizações automáticas', 'custom-installments-for-woocommerce' ); ?>
-				<span class="woo-custom-installments-description"><?php esc_html_e( 'Ative essa opção para que o plugin Custom Installments for WooCommerce seja atualizado automaticamente sempre que possível.', 'custom-installments-for-woocommerce' ); ?></span>
+				<span class="woo-custom-installments-description"><?php esc_html_e( 'Ative essa opção para que o plugin Parcelamento Personalizado para WooCommerce seja atualizado automaticamente sempre que possível.', 'custom-installments-for-woocommerce' ); ?></span>
 			</th>
 			<td>
 				<div class="form-check form-switch">
@@ -37,7 +37,7 @@ defined('ABSPATH') || exit; ?>
 			<td class="d-grid">
 				<h3 class="mb-3"><?php esc_html_e( 'Sobre o plugin:', 'custom-installments-for-woocommerce' ); ?></h3>
 
-				<span class="mb-2"><?php esc_html_e( 'Custom Installments for WooCommerce é software livre, distribuído sob a licença GPL-2.0-or-later. Todos os recursos estão liberados.', 'custom-installments-for-woocommerce' ); ?></span>
+				<span class="mb-2"><?php esc_html_e( 'Parcelamento Personalizado para WooCommerce é software livre, distribuído sob a licença GPL-2.0-or-later. Todos os recursos estão liberados.', 'custom-installments-for-woocommerce' ); ?></span>
 				<span class="mb-2"><?php printf( esc_html__( 'Mantido por %s.', 'custom-installments-for-woocommerce' ), '<a class="fancy-link" href="https://www.fredericodecastro.com.br/links" target="_blank">Frederico de Castro</a>' ); ?></span>
 				<span class="mb-2 text-muted"><?php esc_html_e( 'Baseado no plugin Parcelas Customizadas para WooCommerce, obra original de MeuMouse.com. Este é um fork independente, sem afiliação com o autor original.', 'custom-installments-for-woocommerce' ); ?></span>
 				<a class="fancy-link mt-2" href="https://github.com/fredpiuma/custom-installments-for-woocommerce" target="_blank"><?php esc_html_e( 'Código-fonte no GitHub', 'custom-installments-for-woocommerce' ); ?></a>
@@ -84,7 +84,7 @@ defined('ABSPATH') || exit; ?>
 					</span>
 				</div>
 				<div class="d-flex align-items-center mb-2">
-					<span><?php esc_html_e( 'Versão do Custom Installments for WooCommerce:', 'custom-installments-for-woocommerce' ); ?></span>
+					<span><?php esc_html_e( 'Versão do Parcelamento Personalizado para WooCommerce:', 'custom-installments-for-woocommerce' ); ?></span>
 					<span class="ms-2">
 						<span class="badge bg-translucent-success">
 							<?php echo esc_html( WOO_CUSTOM_INSTALLMENTS_VERSION ); ?>

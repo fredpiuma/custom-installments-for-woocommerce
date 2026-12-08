@@ -8,7 +8,7 @@ defined('ABSPATH') || exit; ?>
 <div class="d-flex align-items-center mt-4 ms-2">
     <img class="woo-custom-installments-logo me-3" src="<?php echo esc_url( WOO_CUSTOM_INSTALLMENTS_ASSETS . 'admin/img/logo.webp' ); ?>" alt="Frederico de Castro" />
     
-    <h1 class="woo-custom-installments-admin-section-tile"><?php esc_html_e( 'Custom Installments for WooCommerce', 'custom-installments-for-woocommerce' ) ?></h1>
+    <h1 class="woo-custom-installments-admin-section-tile"><?php esc_html_e( 'Parcelamento Personalizado para WooCommerce', 'custom-installments-for-woocommerce' ) ?></h1>
 
 </div>
 

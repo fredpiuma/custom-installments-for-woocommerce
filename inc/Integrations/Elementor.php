@@ -73,7 +73,7 @@ if ( class_exists('\Elementor\Plugin') ) {
         public function add_custom_widget_categories( $elements_manager ) {
             $elements_manager->add_category( 'custom-installments-for-woocommerce',
                 array(
-                    'title' => esc_html__('Custom Installments', 'custom-installments-for-woocommerce'),
+                    'title' => esc_html__('Parcelamento Personalizado', 'custom-installments-for-woocommerce'),
                     'icon' => 'fa fa-plug',
                 ),
             );

@@ -1,10 +1,10 @@
-=== Custom Installments for WooCommerce ===
+=== Parcelamento Personalizado para WooCommerce ===
 Contributors: fredpiuma
 Tags: woocommerce, parcelamento, installments, pix, discounts
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.0.1
+Stable tag: 6.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,11 +22,14 @@ Código-fonte, documentação e issues: https://github.com/fredpiuma/custom-inst
 
 1. Envie o arquivo `custom-installments-for-woocommerce.zip` em Plugins → Adicionar novo → Enviar plugin.
 2. Ative o plugin.
-3. Configure em WooCommerce → Custom Installments.
+3. Configure em WooCommerce → Parcelamento Personalizado.
 
 Se o plugin Parcelas Customizadas para WooCommerce estiver ativo, desative-o antes. As configurações dele são aproveitadas.
 
 == Changelog ==
+
+= 6.0.2 - 2026-12-08 =
+* Nome do plugin traduzido para o português (menu, telas do admin e README): Parcelamento Personalizado para WooCommerce.
 
 = 6.0.1 - 2026-12-07 =
 * Instruções de instalação no README e zip de instalação gerado automaticamente em cada release.
