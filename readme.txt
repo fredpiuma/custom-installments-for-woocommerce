@@ -4,7 +4,7 @@ Tags: woocommerce, parcelamento, installments, pix, discounts
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.1.0
+Stable tag: 6.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ Código-fonte, documentação e issues: https://github.com/fredpiuma/custom-inst
 Se o plugin Parcelas Customizadas para WooCommerce estiver ativo, desative-o antes. As configurações dele são aproveitadas.
 
 == Changelog ==
+
+= 6.1.1 - 2026-12-18 =
+* Parcelado e Pix agora herdam o tamanho da fonte da seção onde o bloco está (--wci-secondary-size passa a ser 1em), sem reduções no grid e no mobile.
 
 = 6.1.0 - 2026-12-18 =
 * Novo visual do bloco de preços: preço em destaque, parcelado e Pix na mesma escala (Pix só em verde), sem caixa colorida, espaçamento único por variável CSS (--wci-gap) e botão do popup como link discreto.

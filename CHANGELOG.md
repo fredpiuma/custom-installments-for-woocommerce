@@ -12,6 +12,12 @@ Versions before 3.2.5 — except 2.9.2 — were never tagged in Git, so they car
 
 ## [Unreleased]
 
+## [6.1.1] - 2026-12-18
+
+### Changed
+
+- The installments and Pix lines now inherit the font size of the section the block sits in: `--wci-secondary-size` defaults to `1em` and the smaller grid/loop and mobile overrides are gone; a theme can still set the variable, and sizes changed in the admin keep working
+
 ## [6.1.0] - 2026-12-18
 
 ### Changed
@@ -997,7 +1003,8 @@ First release of the open source fork, licensed under GPL-2.0-or-later.
 
 - Initial release
 
-[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.0...HEAD
+[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.1...HEAD
+[6.1.1]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.0...v6.1.1
 [6.1.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.3...v6.1.0
 [6.0.3]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.2...v6.0.3
 [6.0.2]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.1...v6.0.2

@@ -43,7 +43,7 @@ class Styles {
         $box = array( 'top' => '0.5', 'right' => '0', 'bottom' => '1', 'left' => '0', 'unit' => 'rem' );
         $pad = array( 'top' => '0.65', 'right' => '0.85', 'bottom' => '0.65', 'left' => '0.85', 'unit' => 'rem' );
         $radius = array( 'top' => '0.3', 'right' => '0.3', 'bottom' => '0.3', 'left' => '0.3', 'unit' => 'rem' );
-        $secondary = array( 'font_size' => 'var(--wci-secondary-size, 0.875rem)', 'font_unit' => '' );
+        $secondary = array( 'font_size' => 'var(--wci-secondary-size, 1em)', 'font_unit' => '' );
 
         return array(
             'price' => array(
