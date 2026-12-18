@@ -252,6 +252,14 @@ class Render_Elements {
 			$classes .= ' variable-range-price';
 		}
 
+		if ( $product ) {
+			// the product of the current single page (or its variation) is "single"; everything else is a loop/grid card
+			$product_id = $product->is_type('variation') ? $product->get_parent_id() : $product->get_id();
+			$is_single = is_singular('product') && (int) $product_id === (int) get_queried_object_id();
+
+			$classes .= $is_single ? ' wci-context-single' : ' wci-context-loop';
+		}
+
 		return $classes;
 	}
 

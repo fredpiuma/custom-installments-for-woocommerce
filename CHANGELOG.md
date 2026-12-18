@@ -12,6 +12,21 @@ Versions before 3.2.5 — except 2.9.2 — were never tagged in Git, so they car
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-18
+
+### Changed
+
+- Price block redesigned: the price leads, the installments line and the Pix line share one size and weight (Pix differs only by color, a dark green with AA contrast), and the green Pix box is gone
+- Vertical spacing now comes from a single `gap` on the group (`display: flex`, column); the group, installments and Pix lines no longer carry their own margins
+- The installments and Pix lines, and the price, follow new CSS custom properties with fallbacks, set on `.woo-custom-installments-group`: `--wci-gap`, `--wci-price-size`, `--wci-secondary-size`, `--wci-muted`, `--wci-pix` and `--wci-accent`; a theme can override them without `!important`
+- Grid and loop cards (`.e-loop-item`, `li.product`, `.products`, `.wc-block-grid__product`) use a compact scale; the group also gets a `wci-context-single` or `wci-context-loop` class
+- The popup button (`button.wci-open-popup`) now looks like a discreet underlined link in the accent color
+- Settings in Styles still win: only values that still equal the old built-in defaults get the new design, so anything changed in the admin is kept; a popup button left on the old defaults (Normal, `#008aff`, margins 1rem/3rem) also gets the link look
+
+### Fixed
+
+- Empty `<p>` after the price on the single product page: the price template wrapped the group `<div>` in a `<p>`, which browsers close early; the wrapper is now a `<div>`
+
 ## [6.0.3] - 2026-12-18
 
 ### Changed
@@ -982,7 +997,8 @@ First release of the open source fork, licensed under GPL-2.0-or-later.
 
 - Initial release
 
-[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.3...HEAD
+[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.0...HEAD
+[6.1.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.3...v6.1.0
 [6.0.3]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.2...v6.0.3
 [6.0.2]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.1...v6.0.2
 [6.0.1]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.1

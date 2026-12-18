@@ -55,9 +55,9 @@ do_action( 'Woo_Custom_Installments/Product/Before_Price', $product );
  */
 $group_classes = apply_filters( 'Woo_Custom_Installments/Price/Group_Classes', '', $product ); ?>
 
-<p id="woo-custom-installments-product-price" class="woo-custom-installments-price-container <?php echo esc_attr( $group_classes ) ?> <?php echo esc_attr( apply_filters( 'woocommerce_product_price_class', 'price' ) ); ?>">
+<div id="woo-custom-installments-product-price" class="woo-custom-installments-price-container <?php echo esc_attr( $group_classes ) ?> <?php echo esc_attr( apply_filters( 'woocommerce_product_price_class', 'price' ) ); ?>">
     <?php echo $product->get_price_html(); ?>
-</p>
+</div>
 
 <?php
 /**
