@@ -6,7 +6,7 @@ use FredericoDeCastro\Custom_Installments\Admin\Admin_Options;
 defined('ABSPATH') || exit; ?>
 
 <div class="d-flex align-items-center mt-4 ms-2">
-    <img class="woo-custom-installments-logo me-3" src="<?php echo esc_url( WOO_CUSTOM_INSTALLMENTS_ASSETS . 'admin/img/logo.webp' ); ?>" alt="Frederico de Castro" />
+    <img class="woo-custom-installments-logo me-3" src="https://www.fredericodecastro.com.br/logo.webp" data-fallback="<?php echo esc_url( WOO_CUSTOM_INSTALLMENTS_ASSETS . 'admin/img/logo.webp' ); ?>" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="Frederico de Castro" />
     
     <h1 class="woo-custom-installments-admin-section-tile"><?php esc_html_e( 'Parcelamento Personalizado para WooCommerce', 'custom-installments-for-woocommerce' ) ?></h1>
 

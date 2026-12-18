@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.fredericodecastro.com.br/links"><img src="assets/admin/img/logo.webp" alt="Frederico de Castro" width="360"></a>
+  <a href="https://www.fredericodecastro.com.br/links"><img src="https://www.fredericodecastro.com.br/logo.webp" alt="Frederico de Castro" width="360"></a>
 </p>
 
 # Parcelamento Personalizado para WooCommerce

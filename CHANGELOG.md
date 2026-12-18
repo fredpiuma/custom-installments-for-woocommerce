@@ -12,6 +12,12 @@ Versions before 3.2.5 — except 2.9.2 — were never tagged in Git, so they car
 
 ## [Unreleased]
 
+## [6.0.3] - 2026-12-18
+
+### Changed
+
+- Settings header and README now load the maintainer logo from `https://www.fredericodecastro.com.br/logo.webp`, so it is always up to date; the bundled `assets/admin/img/logo.webp` stays as an `onerror` fallback in the settings header
+
 ## [6.0.2] - 2026-12-08
 
 ### Changed
@@ -976,7 +982,8 @@ First release of the open source fork, licensed under GPL-2.0-or-later.
 
 - Initial release
 
-[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.2...HEAD
+[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.3...HEAD
+[6.0.3]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.2...v6.0.3
 [6.0.2]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.1...v6.0.2
 [6.0.1]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.1
 [6.0.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/releases/tag/v6.0.0
