@@ -33,103 +33,6 @@ class Styles {
 
 
     /**
-     * Old built-in defaults of the elements that follow the --wci-* design, and what replaces them
-     *
-     * @since 6.1.0
-     * @return array
-     */
-    private static function design_map() {
-        $zero = array( 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' => 'rem' );
-        $box = array( 'top' => '0.5', 'right' => '0', 'bottom' => '1', 'left' => '0', 'unit' => 'rem' );
-        $pad = array( 'top' => '0.65', 'right' => '0.85', 'bottom' => '0.65', 'left' => '0.85', 'unit' => 'rem' );
-        $radius = array( 'top' => '0.3', 'right' => '0.3', 'bottom' => '0.3', 'left' => '0.3', 'unit' => 'rem' );
-        $secondary = array( 'font_size' => 'var(--wci-secondary-size, 1em)', 'font_unit' => '' );
-
-        return array(
-            'price' => array(
-                'size' => array( array( '1.225', 'rem' ), array( 'var(--wci-price-size, 1.75rem)', '' ) ),
-                'font_weight' => array( '600', '500' ),
-                'font_color' => array( '#343a40', 'inherit' ),
-            ),
-            'installments' => array(
-                'size' => array( array( '1', 'rem' ), array( $secondary['font_size'], '' ) ),
-                'font_color' => array( '#343a40', 'var(--wci-muted, rgba(52, 58, 64, 0.72))' ),
-                'margin' => array( $box, $zero ),
-            ),
-            'discount_pix' => array(
-                'size' => array( array( '1', 'rem' ), array( $secondary['font_size'], '' ) ),
-                'font_color' => array( 'rgba(38,171,91,1)', 'var(--wci-pix, #1F7A4D)' ),
-                'background_color' => array( 'rgba(34,197,94,0.15)', 'transparent' ),
-                'margin' => array( $box, $zero ),
-                'padding' => array( $pad, $zero ),
-                'border_radius' => array( $radius, $zero ),
-            ),
-        );
-    }
-
-
-    /**
-     * Swap values that still equal the old defaults for the current design
-     *
-     * @since 6.1.0
-     * @param array $styles | Stored styles (mobile and desktop)
-     * @param string $element | Element key
-     * @return array
-     */
-    private static function apply_design_defaults( $styles, $element ) {
-        $map = self::design_map()[ $element ] ?? array();
-        $norm = function( $value ) {
-            return strtolower( str_replace( ' ', '', (string) $value ) );
-        };
-
-        foreach ( array( 'mobile', 'desktop' ) as $breakpoint ) {
-            if ( empty( $styles[ $breakpoint ] ) || ! is_array( $styles[ $breakpoint ] ) ) {
-                continue;
-            }
-
-            foreach ( $map as $key => $pair ) {
-                if ( $key === 'size' ) {
-                    if ( isset( $styles[ $breakpoint ]['font_size'], $styles[ $breakpoint ]['font_unit'] )
-                        && (string) $styles[ $breakpoint ]['font_size'] === $pair[0][0]
-                        && (string) $styles[ $breakpoint ]['font_unit'] === $pair[0][1] ) {
-                        $styles[ $breakpoint ]['font_size'] = $pair[1][0];
-                        $styles[ $breakpoint ]['font_unit'] = $pair[1][1];
-                    }
-                } elseif ( is_array( $pair[0] ) ) {
-                    $current = $styles[ $breakpoint ][ $key ] ?? null;
-
-                    if ( is_array( $current ) && array_map( 'strval', array_intersect_key( $current, $pair[0] ) ) == $pair[0] ) {
-                        $styles[ $breakpoint ][ $key ] = $pair[1];
-                    }
-                } elseif ( isset( $styles[ $breakpoint ][ $key ] ) && $norm( $styles[ $breakpoint ][ $key ] ) === $pair[0] ) {
-                    $styles[ $breakpoint ][ $key ] = $pair[1];
-                }
-            }
-        }
-
-        return $styles;
-    }
-
-
-    /**
-     * Check if the popup button settings are still the old built-in defaults
-     *
-     * @since 6.1.0
-     * @return bool
-     */
-    private static function is_default_popup_button() {
-        return Admin_Options::get_setting('button_popup_size') === 'normal'
-            && strtolower( (string) Admin_Options::get_setting('button_popup_color') ) === '#008aff'
-            && (string) Admin_Options::get_setting('margin_top_popup_installments') === '1'
-            && (string) Admin_Options::get_setting('unit_margin_top_popup_installments') === 'rem'
-            && (string) Admin_Options::get_setting('margin_bottom_popup_installments') === '3'
-            && (string) Admin_Options::get_setting('unit_margin_bottom_popup_installments') === 'rem'
-            && (string) Admin_Options::get_setting('border_radius_popup_installments') === '0.25'
-            && (string) Admin_Options::get_setting('unit_border_radius_popup_installments') === 'rem';
-    }
-
-
-    /**
      * Custom CSS for frontend
      * 
      * @since 2.0.0
@@ -145,13 +48,25 @@ class Styles {
         $ticket_styles = Admin_Options::get_setting('elements_design')['discount_slip_bank']['styles'];
         $price_styles = Admin_Options::get_setting('elements_design')['price']['styles'];
 
-        // values still equal to the old built-in defaults get the current design (driven by --wci-* custom properties); anything the admin changed is kept as is
-        $discount_pix_styles = self::apply_design_defaults( $discount_pix_styles, 'discount_pix' );
-        $installments_styles = self::apply_design_defaults( $installments_styles, 'installments' );
-        $price_styles = self::apply_design_defaults( $price_styles, 'price' );
+        // empty color means inherited text color and transparent background
+        foreach ( array( &$discount_pix_styles, &$economy_pix_styles, &$installments_styles, &$ticket_styles, &$price_styles ) as &$element_styles ) {
+            foreach ( array( 'mobile', 'desktop' ) as $device ) {
+                if ( isset( $element_styles[ $device ] ) ) {
+                    $element_styles[ $device ]['font_color'] = trim( (string) ( $element_styles[ $device ]['font_color'] ?? '' ) ) !== '' ? $element_styles[ $device ]['font_color'] : 'inherit';
+                    $element_styles[ $device ]['background_color'] = trim( (string) ( $element_styles[ $device ]['background_color'] ?? '' ) ) !== '' ? $element_styles[ $device ]['background_color'] : 'transparent';
+                }
+            }
+        }
+        unset( $element_styles );
 
-        // popup button still on the old built-in look: let the stylesheet render the discreet link
-        $is_default_popup_button = self::is_default_popup_button();
+        // space between the elements of the group (rem), single and loop
+        $gap = Admin_Options::get_setting('group_gap');
+        $gap_loop = Admin_Options::get_setting('group_gap_loop');
+        $gap = is_numeric( $gap ) ? (float) $gap : 0.375;
+        $gap_loop = is_numeric( $gap_loop ) ? (float) $gap_loop : 0.25;
+
+        // grid and loop contexts
+        $loop = array( '.woo-custom-installments-group.wci-context-loop', '.e-loop-item .woo-custom-installments-group', '.products .woo-custom-installments-group', 'li.product .woo-custom-installments-group', '.wc-block-grid__product .woo-custom-installments-group' );
 
         /**
          * Filter to disable important styles
@@ -184,6 +99,14 @@ class Styles {
 
             .woo-custom-installments-group .woo-custom-installments-group-main-price {
                 order: ". Admin_Options::get_setting('elements_design')['price']['order'] .";
+            }
+
+            .woo-custom-installments-group {
+                --wci-gap: ". $gap ."rem;
+            }
+
+            ". implode( ', ', $loop ) ." {
+                --wci-gap: ". $gap_loop ."rem;
             }
                  
             @media screen and (max-width: 992px) {
@@ -357,14 +280,11 @@ class Styles {
                 }
             }
 
-            #wci-accordion-installments" . ( $is_default_popup_button ? '' : ', button.wci-open-popup' ) . " {
+            button.wci-open-popup, #wci-accordion-installments {
                 margin-top: " . Admin_Options::get_setting('margin_top_popup_installments') . Admin_Options::get_setting('unit_margin_top_popup_installments') .";
                 margin-bottom: " . Admin_Options::get_setting('margin_bottom_popup_installments') . Admin_Options::get_setting('unit_margin_bottom_popup_installments') .";
             }
-            ";
 
-        if ( ! $is_default_popup_button ) {
-            $css .= "
             button.wci-open-popup {
                 color: ". $button_popup_color .";
                 border-color: ". $button_popup_color .";
@@ -374,11 +294,8 @@ class Styles {
             button.wci-open-popup:hover {
                 background-color: ". $button_popup_color .";
             }";
-        }
 
-        if ( $is_default_popup_button ) {
-            // nothing else: the stylesheet styles the button
-        } elseif ( $button_popup_size === 'small' ) {
+        if ( $button_popup_size === 'small' ) {
             $css .= "
                 button.wci-open-popup {
                     padding: 0.475rem 1.25rem;
@@ -401,7 +318,8 @@ class Styles {
                 button.wci-open-popup {
                     display: inline-block;
                     position: relative;
-                    font-weight: 500;
+                    font-size: 0.8125rem;
+                    font-weight: 400;
                     text-decoration: none;
                     border: 0;
                     padding: 0;
@@ -453,6 +371,25 @@ class Styles {
         if ( Admin_Options::get_setting('remove_price_range') === 'yes' ) {
             $css .= ".woocommerce-variation-price {
                 display: none !important;
+            }";
+        }
+
+        // price in grid/loop cards follows the option, scaled by --wci-loop-scale (set it to 1 to disable)
+        foreach ( array( 'mobile' => 'max-width: 992px', 'desktop' => 'min-width: 1024px' ) as $device => $query ) {
+            $size = $price_styles[ $device ]['font_size'] . $price_styles[ $device ]['font_unit'];
+            $main = implode( ', ', array_map( function( $selector ) { return $selector . ' .woo-custom-installments-group-main-price'; }, $loop ) );
+            $amount = implode( ', ', array_map( function( $selector ) { return $selector . ' .woo-custom-installments-group-main-price .amount'; }, $loop ) );
+            $amount_del = implode( ', ', array_map( function( $selector ) { return $selector . ' .woo-custom-installments-group-main-price del .amount'; }, $loop ) );
+
+            $css .= "
+            @media screen and ({$query}) {
+                {$main}, {$amount} {
+                    font-size: calc({$size} * var(--wci-loop-scale, 0.625));
+                }
+
+                {$amount_del} {
+                    font-size: calc({$size} * var(--wci-loop-scale, 0.625) * 0.8);
+                }
             }";
         }
 

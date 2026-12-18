@@ -142,6 +142,9 @@ class Ajax {
             // Save the updated options
             $saved_options = update_option( 'woo-custom-installments-setting', $updated_options );
 
+            // make the new styles show up right away
+            \FredericoDeCastro\Custom_Installments\Admin\Admin_Options::purge_caches();
+
             if ( $saved_options ) {
                 $response = array(
                     'status' => 'success',

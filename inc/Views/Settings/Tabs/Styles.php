@@ -90,7 +90,7 @@ defined('ABSPATH') || exit; ?>
 		<tr>
 			<th>
 				<?php esc_html_e( 'Estilos dos elementos', 'custom-installments-for-woocommerce' ) ?>
-				<span class="woo-custom-installments-description"><?php esc_html_e( 'Edite os estilos clicando no botão editar, ou reposicione a ordem dos elementos arrastando e soltando.', 'custom-installments-for-woocommerce' ) ?></span>
+				<span class="woo-custom-installments-description"><?php esc_html_e( 'Edite os estilos clicando no botão editar, ou reposicione a ordem dos elementos arrastando e soltando. Dica: no tamanho do texto, 1em (ou 100%) usa o tamanho da seção onde o bloco está; cor de fundo vazia é transparente; no grid e nos cards o preço é reduzido a 62,5% do tamanho (ajustável pela variável CSS --wci-loop-scale).', 'custom-installments-for-woocommerce' ) ?></span>
 			</th>
 
 			<td>
@@ -142,6 +142,21 @@ defined('ABSPATH') || exit; ?>
 			</td>
 		</tr>
 
+		<tr>
+			<th>
+				<?php esc_html_e( 'Espaço entre os elementos', 'custom-installments-for-woocommerce' ) ?>
+				<span class="woo-custom-installments-description"><?php esc_html_e( 'Distância vertical, em rem, entre preço, parcelado e Pix. A primeira caixa vale para a página do produto e a segunda para a grade e os cards de loja. Use as margens dos elementos para ajustes individuais.', 'custom-installments-for-woocommerce' ) ?></span>
+			</th>
+			<td>
+				<div class="input-group">
+					<input type="number" step="0.025" min="0" id="group_gap" name="group_gap" class="form-control input-control-wd-10" value="<?php echo esc_attr( is_numeric( Admin_Options::get_setting('group_gap') ) ? Admin_Options::get_setting('group_gap') : '0.375' ); ?>">
+					<span class="input-group-text">rem</span>
+					<input type="number" step="0.025" min="0" id="group_gap_loop" name="group_gap_loop" class="form-control input-control-wd-10" value="<?php echo esc_attr( is_numeric( Admin_Options::get_setting('group_gap_loop') ) ? Admin_Options::get_setting('group_gap_loop') : '0.25' ); ?>">
+					<span class="input-group-text">rem (<?php esc_html_e( 'grade', 'custom-installments-for-woocommerce' ) ?>)</span>
+				</div>
+			</td>
+		</tr>
+
 		<tr class="container-separator"></tr>
 
 		<tr>
@@ -153,7 +168,7 @@ defined('ABSPATH') || exit; ?>
 				<div class="input-group color-container">
 					<input type="text" id="button_popup_color" name="button_popup_color" class="form-control input-color" data-format="rgb" data-opacity="1" data-position="bottom" value="<?php echo Admin_Options::get_setting('button_popup_color') ?>" size="25">
 					
-					<button class="btn btn-outline-secondary btn-icon reset-color wci-tooltip" data-color="#008aff" data-text="<?php esc_html_e( 'Redefinir para cor padrão', 'custom-installments-for-woocommerce' ) ?>">
+					<button class="btn btn-outline-secondary btn-icon reset-color wci-tooltip" data-color="#8a6a3f" data-text="<?php esc_html_e( 'Redefinir para cor padrão', 'custom-installments-for-woocommerce' ) ?>">
 						<svg class="icon-button" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 16c1.671 0 3-1.331 3-3s-1.329-3-3-3-3 1.331-3 3 1.329 3 3 3z"></path><path d="M20.817 11.186a8.94 8.94 0 0 0-1.355-3.219 9.053 9.053 0 0 0-2.43-2.43 8.95 8.95 0 0 0-3.219-1.355 9.028 9.028 0 0 0-1.838-.18V2L8 5l3.975 3V6.002c.484-.002.968.044 1.435.14a6.961 6.961 0 0 1 2.502 1.053 7.005 7.005 0 0 1 1.892 1.892A6.967 6.967 0 0 1 19 13a7.032 7.032 0 0 1-.55 2.725 7.11 7.11 0 0 1-.644 1.188 7.2 7.2 0 0 1-.858 1.039 7.028 7.028 0 0 1-3.536 1.907 7.13 7.13 0 0 1-2.822 0 6.961 6.961 0 0 1-2.503-1.054 7.002 7.002 0 0 1-1.89-1.89A6.996 6.996 0 0 1 5 13H3a9.02 9.02 0 0 0 1.539 5.034 9.096 9.096 0 0 0 2.428 2.428A8.95 8.95 0 0 0 12 22a9.09 9.09 0 0 0 1.814-.183 9.014 9.014 0 0 0 3.218-1.355 8.886 8.886 0 0 0 1.331-1.099 9.228 9.228 0 0 0 1.1-1.332A8.952 8.952 0 0 0 21 13a9.09 9.09 0 0 0-.183-1.814z"></path></svg>
 					</button>
 				</div>

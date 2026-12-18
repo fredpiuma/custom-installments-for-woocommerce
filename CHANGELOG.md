@@ -12,6 +12,25 @@ Versions before 3.2.5 — except 2.9.2 — were never tagged in Git, so they car
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-18
+
+### Changed
+
+- The options of the Styles tab are the source of truth again: the CSS generated from them (price, best installment, Pix discount, Pix savings, bank slip discount and the popup button, desktop and mobile) always wins over the plugin's own stylesheet. 6.1.0 and 6.1.1 had replaced the saved values that equalled the old defaults with hard-coded values at render time, so those saved values looked ignored on the front end; that runtime substitution is gone
+- The new look is now the default of those options, for new installs: price 1.75rem (1.5rem on mobile), weight 500, inherited color; best installment and Pix discount at `1em` (the size of the section), muted gray and dark green `#1F7A4D`, no background, padding or margin; Pix savings and bank slip discount in the same discreet style; popup button in the "Link" style, accent color `#8a6a3f`, margins 0.5rem and 1rem
+- In grid and loop cards the price is the saved size times `--wci-loop-scale` (default `0.625`; set it to `1` to disable)
+- The Link style of the popup button now uses 0.8125rem and weight 400
+- Saving the options purges the supported page caches (LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache, SiteGround, Elementor CSS) and bumps the stylesheet version
+
+### Added
+
+- "Espaço entre os elementos" setting (Styles tab): vertical gap between price, installments and Pix, one value for the product page (default 0.375rem) and one for grids (default 0.25rem), emitted as `--wci-gap`
+- Hint on the font size control: `1em` (or `100%`) inherits the size of the section; an empty background color is transparent
+
+### Migration
+
+- Styles schema 2, run once: if the five element styles (desktop and mobile) are exactly the old defaults, they are replaced by the new defaults; if any field of any of them differs, all five are kept untouched. The popup button is handled on its own: if it is exactly Normal, `#008aff`, margins 1rem and 3rem, radius 0.25rem, it moves to the Link style with the new color and margins; otherwise it is kept
+
 ## [6.1.1] - 2026-12-18
 
 ### Changed
@@ -1003,7 +1022,8 @@ First release of the open source fork, licensed under GPL-2.0-or-later.
 
 - Initial release
 
-[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.1...HEAD
+[Unreleased]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.2.0...HEAD
+[6.2.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.1...v6.2.0
 [6.1.1]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.1.0...v6.1.1
 [6.1.0]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.3...v6.1.0
 [6.0.3]: https://github.com/fredpiuma/custom-installments-for-woocommerce/compare/v6.0.2...v6.0.3

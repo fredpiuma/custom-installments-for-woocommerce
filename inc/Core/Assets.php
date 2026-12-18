@@ -152,7 +152,7 @@ class Assets {
         $cache = apply_filters( 'Woo_Custom_Installments/Assets/Front_Scripts/Cache', true );
 
         // If cache is enabled, set version to current timestamp
-        $set_version = $cache === true ? time() : $this->version;
+        $set_version = $cache === true ? time() : $this->version . '.' . get_option( 'woo_custom_installments_styles_rev', '0' );
 
         // Enqueue front-end styles
         wp_enqueue_style( 'woo-custom-installments-front-styles', $this->assets_url . 'frontend/css/woo-custom-installments-front-styles'. $this->min .'.css', array(), $set_version );

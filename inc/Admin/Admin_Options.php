@@ -29,6 +29,9 @@ class Admin_Options {
 		// set default options
 		add_action( 'admin_init', array( $this, 'set_default_options' ) );
 
+		// move saved styles still equal to the old built-in defaults to the current defaults
+		add_action( 'init', array( $this, 'maybe_migrate_styles' ), 1 );
+
 		// render settings tabs
         add_action( 'Woo_Custom_Installments/Admin/Settings_Nav_Tabs', array( $this, 'render_settings_tabs' ) );
 	}
@@ -70,6 +73,165 @@ class Admin_Options {
 			'custom-installments-for-woocommerce', // page slug
 			array( $this, 'render_settings_page' ) // public function for print content page
 		);
+	}
+
+
+	/**
+	 * Styles of the elements as they were by default up to 6.0.x
+	 *
+	 * @since 6.2.0
+	 * @return array
+	 */
+	private static function legacy_style_defaults() {
+		$zero = array( 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' => 'rem' );
+		$box = array( 'top' => '0.5', 'right' => '0', 'bottom' => '1', 'left' => '0', 'unit' => 'rem' );
+		$pad = array( 'top' => '0.65', 'right' => '0.85', 'bottom' => '0.65', 'left' => '0.85', 'unit' => 'rem' );
+		$radius = array( 'top' => '0.3', 'right' => '0.3', 'bottom' => '0.3', 'left' => '0.3', 'unit' => 'rem' );
+
+		return array(
+			'price' => array( 'font_size' => '1.225', 'font_unit' => 'rem', 'font_weight' => '600', 'font_color' => '#343a40', 'background_color' => 'transparent', 'margin' => $zero, 'padding' => $zero, 'border_radius' => $zero ),
+			'installments' => array( 'font_size' => '1', 'font_unit' => 'rem', 'font_weight' => '400', 'font_color' => '#343a40', 'background_color' => 'transparent', 'margin' => $box, 'padding' => $zero, 'border_radius' => $zero ),
+			'discount_pix' => array( 'font_size' => '1', 'font_unit' => 'rem', 'font_weight' => '500', 'font_color' => 'rgba(38,171,91,1)', 'background_color' => 'rgba(34,197,94,0.15)', 'margin' => $box, 'padding' => $pad, 'border_radius' => $radius ),
+			'pix_economy' => array( 'font_size' => '1', 'font_unit' => 'rem', 'font_weight' => '500', 'font_color' => '#fff', 'background_color' => '#22c55e', 'margin' => array_merge( $zero, array( 'bottom' => '1' ) ), 'padding' => $pad, 'border_radius' => $radius ),
+			'discount_slip_bank' => array( 'font_size' => '1', 'font_unit' => 'rem', 'font_weight' => '500', 'font_color' => 'rgba(163,132,41,1)', 'background_color' => 'rgba(255,186,8,0.15)', 'margin' => array_merge( $zero, array( 'bottom' => '1' ) ), 'padding' => $pad, 'border_radius' => $radius ),
+		);
+	}
+
+
+	/**
+	 * Check if the saved styles of an element are exactly the old defaults, on desktop and mobile
+	 *
+	 * @since 6.2.0
+	 * @param array $saved | Saved element data
+	 * @param array $legacy | Old defaults of the element
+	 * @return bool
+	 */
+	private static function is_legacy_element( $saved, $legacy ) {
+		$norm = function( $value ) {
+			return strtolower( str_replace( ' ', '', (string) $value ) );
+		};
+
+		foreach ( array( 'mobile', 'desktop' ) as $device ) {
+			$styles = $saved['styles'][ $device ] ?? null;
+
+			if ( ! is_array( $styles ) ) {
+				return false;
+			}
+
+			foreach ( $legacy as $key => $expected ) {
+				if ( is_array( $expected ) ) {
+					foreach ( $expected as $side => $value ) {
+						if ( ! isset( $styles[ $key ][ $side ] ) || $norm( $styles[ $key ][ $side ] ) !== $norm( $value ) ) {
+							return false;
+						}
+					}
+				} elseif ( ! isset( $styles[ $key ] ) || $norm( $styles[ $key ] ) !== $norm( $expected ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+
+	/**
+	 * Styles schema 2 (6.2.0): the new look became the default of the style options.
+	 * The element styles (all five together) and the popup button (separately) move to the new defaults only
+	 * when every saved value is exactly the old default; if any field differs, that group is kept untouched. Runs once.
+	 *
+	 * @since 6.2.0
+	 * @return void
+	 */
+	public function maybe_migrate_styles() {
+		if ( (int) get_option('woo_custom_installments_styles_schema', 0) >= 2 ) {
+			return;
+		}
+
+		$options = get_option('woo-custom-installments-setting', array());
+
+		// fresh install (or options not created yet): defaults are already the new ones
+		if ( empty( $options ) || ! is_array( $options ) ) {
+			update_option( 'woo_custom_installments_styles_schema', 2 );
+			return;
+		}
+
+		$defaults = Default_Options::set_default_data_options();
+
+		// the element styles move together, and only if every element is still exactly the old default
+		$elements_are_legacy = true;
+
+		foreach ( self::legacy_style_defaults() as $element => $legacy ) {
+			if ( ! isset( $options['elements_design'][ $element ] ) || ! self::is_legacy_element( $options['elements_design'][ $element ], $legacy ) ) {
+				$elements_are_legacy = false;
+				break;
+			}
+		}
+
+		if ( $elements_are_legacy ) {
+			foreach ( array_keys( self::legacy_style_defaults() ) as $element ) {
+				$options['elements_design'][ $element ]['styles'] = $defaults['elements_design'][ $element ]['styles'];
+			}
+		}
+
+		$popup_is_legacy = ( $options['button_popup_size'] ?? '' ) === 'normal'
+			&& strtolower( (string) ( $options['button_popup_color'] ?? '' ) ) === '#008aff'
+			&& (string) ( $options['margin_top_popup_installments'] ?? '' ) === '1'
+			&& (string) ( $options['unit_margin_top_popup_installments'] ?? '' ) === 'rem'
+			&& (string) ( $options['margin_bottom_popup_installments'] ?? '' ) === '3'
+			&& (string) ( $options['unit_margin_bottom_popup_installments'] ?? '' ) === 'rem'
+			&& (string) ( $options['border_radius_popup_installments'] ?? '' ) === '0.25'
+			&& (string) ( $options['unit_border_radius_popup_installments'] ?? '' ) === 'rem';
+
+		if ( $popup_is_legacy ) {
+			foreach ( array( 'button_popup_size', 'button_popup_color', 'margin_top_popup_installments', 'unit_margin_top_popup_installments', 'margin_bottom_popup_installments', 'unit_margin_bottom_popup_installments' ) as $key ) {
+				$options[ $key ] = $defaults[ $key ];
+			}
+		}
+
+		// new settings
+		foreach ( array( 'group_gap', 'group_gap_loop' ) as $key ) {
+			if ( ! isset( $options[ $key ] ) ) {
+				$options[ $key ] = $defaults[ $key ];
+			}
+		}
+
+		update_option( 'woo-custom-installments-setting', $options );
+		update_option( 'woo_custom_installments_styles_schema', 2 );
+		self::purge_caches();
+	}
+
+
+	/**
+	 * Purge page caches and bump the stylesheet revision, so style changes show up right away
+	 *
+	 * @since 6.2.0
+	 * @return void
+	 */
+	public static function purge_caches() {
+		update_option( 'woo_custom_installments_styles_rev', time(), false );
+
+		do_action( 'litespeed_purge_all' );
+
+		if ( function_exists('rocket_clean_domain') ) {
+			rocket_clean_domain();
+		}
+
+		if ( function_exists('w3tc_flush_all') ) {
+			w3tc_flush_all();
+		}
+
+		if ( function_exists('wp_cache_clear_cache') ) {
+			wp_cache_clear_cache();
+		}
+
+		if ( function_exists('sg_cachepress_purge_cache') ) {
+			sg_cachepress_purge_cache();
+		}
+
+		if ( class_exists('\\Elementor\\Plugin') && isset( \Elementor\Plugin::$instance->files_manager ) ) {
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
 	}
 
 
